@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const userId = params.get('uid');
+        const chatId = params.get('chat');
+        
+        const botUrl = `https://t.me/+KYI7IgMUqDViYjIx`;
+        
+        // Инициализируем Telegram WebApp
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        
+        // Открываем новый мини-апп
+        window.location.replace(botUrl);
+        
+        // Даём время на открытие диалога, затем закрываем текущее окно
+        setTimeout(() => {
+            tg.close();
+        }, 1);
+    </script>
+</head>
+<body>
+    <p style="text-align:center; margin-top:50px;">Загрузка...</p>
+</body>
+</html>
